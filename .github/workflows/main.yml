@@ -15,11 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download nlohmann/json
+      - name: Install nlohmann/json
         run: |
+          git clone --depth 1 --branch v3.11.3 https://github.com /tmp/json
           mkdir -p /opt/devkitpro/portlibs/switch/include/nlohmann
-          curl -fSL https://githubusercontent.com -o /opt/devkitpro/portlibs/switch/include/nlohmann/json.hpp
-          head -n 5 /opt/devkitpro/portlibs/switch/include/nlohmann/json.hpp
+          cp /tmp/json/single_include/nlohmann/json.hpp /opt/devkitpro/portlibs/switch/include/nlohmann/json.hpp
 
       - name: Build NRO
         run: |
