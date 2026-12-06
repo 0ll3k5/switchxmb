@@ -18,7 +18,8 @@ jobs:
       - name: Download nlohmann/json
         run: |
           mkdir -p /opt/devkitpro/portlibs/switch/include/nlohmann
-          curl -L https://github.com -o /opt/devkitpro/portlibs/switch/include/nlohmann/json.hpp
+          curl -fSL https://githubusercontent.com -o /opt/devkitpro/portlibs/switch/include/nlohmann/json.hpp
+          head -n 5 /opt/devkitpro/portlibs/switch/include/nlohmann/json.hpp
 
       - name: Build NRO
         run: |
