@@ -15,11 +15,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install nlohmann/json
+      - name: Checkout nlohmann/json
+        uses: actions/checkout@v4
+        with:
+          repository: nlohmann/json
+          ref: v3.11.3
+          path: _json_lib
+
+      - name: Setup json.hpp
         run: |
-          git clone --depth 1 --branch v3.11.3 https://github.com /tmp/json
           mkdir -p /opt/devkitpro/portlibs/switch/include/nlohmann
-          cp /tmp/json/single_include/nlohmann/json.hpp /opt/devkitpro/portlibs/switch/include/nlohmann/json.hpp
+          cp _json_lib/single_include/nlohmann/json.hpp /opt/devkitpro/portlibs/switch/include/nlohmann/json.hpp
+          rm -rf _json_lib
 
       - name: Build NRO
         run: |
