@@ -15,14 +15,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install Switch dependencies
+        run: |
+          dkp-pacman -Syu --noconfirm
+          dkp-pacman -S --noconfirm switch-pkg-config switch-nlohmann-json switch-sdl2 switch-sdl2_image switch-sdl2_ttf switch-sdl2_mixer switch-curl switch-freetype switch-libpng switch-libjpeg-turbo
+
       - name: Build NRO
         run: |
           MAKEFILE_PATH=$(find . -maxdepth 4 -iname "Makefile" | head -n 1)
-          if [ -z "$MAKEFILE_PATH" ]; then
-            echo "Makefile не найден в репозитории!"
-            find . -maxdepth 3
-            exit 1
-          fi
           DIR=$(dirname "$MAKEFILE_PATH")
           echo "Собираем проект в папке: $DIR"
           cd "$DIR" && make
