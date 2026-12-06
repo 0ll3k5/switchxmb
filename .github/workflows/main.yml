@@ -16,10 +16,19 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build NRO
-        run: make
+        run: |
+          MAKEFILE_PATH=$(find . -maxdepth 4 -iname "Makefile" | head -n 1)
+          if [ -z "$MAKEFILE_PATH" ]; then
+            echo "Makefile не найден в репозитории!"
+            find . -maxdepth 3
+            exit 1
+          fi
+          DIR=$(dirname "$MAKEFILE_PATH")
+          echo "Собираем проект в папке: $DIR"
+          cd "$DIR" && make
 
       - name: Upload NRO artifact
         uses: actions/upload-artifact@v4
         with:
           name: SwitchXMB-nro
-          path: "*.nro"
+          path: "**/*.nro"
