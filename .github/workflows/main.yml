@@ -15,10 +15,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Switch dependencies
+      - name: Download nlohmann/json
         run: |
-          dkp-pacman -Syu --noconfirm
-          dkp-pacman -S --noconfirm switch-pkg-config switch-nlohmann-json switch-sdl2 switch-sdl2_image switch-sdl2_ttf switch-sdl2_mixer switch-curl switch-freetype switch-libpng switch-libjpeg-turbo
+          mkdir -p /opt/devkitpro/portlibs/switch/include/nlohmann
+          curl -L https://github.com -o /opt/devkitpro/portlibs/switch/include/nlohmann/json.hpp
 
       - name: Build NRO
         run: |
